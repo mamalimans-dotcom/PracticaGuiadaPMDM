@@ -14,22 +14,13 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.example.practicaguiada.ui.TemaPlanes
+import es.mjsplayground.pmdm.planes.ui.AppPlanes
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            MaterialTheme {
-                Surface(Modifier.fillMaxSize()) {
-                    Box(
-                        Modifier.fillMaxSize().safeDrawingPadding(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(stringResource(R.string.app_name))
-                    }
-                }
-            }
-        }
+        setContent { TemaPlanes { AppPlanes() } }
     }
 }
